@@ -9,7 +9,7 @@ bundle:
 
 include:
   - resources/apps.yml
-  - resources/serving_endpoints.yml
+  - resources/serving_endpoint.yml
   - resources/ai_gateway.yml
   # No scheduled ingestion job: the UC table is seeded via notebooks/seed_chunks_table.py.
 
