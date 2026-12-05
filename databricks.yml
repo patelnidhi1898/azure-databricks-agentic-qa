@@ -1,4 +1,4 @@
-# Databricks Asset Bundle for PolicyPilot.
+# Databricks Asset Bundle for topsecretcatalog.
 #
 # `dev` target is real and deployable (workspace, Unity Catalog, Key Vault, GitHub OIDC
 # all provisioned — see README "Status"). `staging`/`prod` hosts and run-as service
