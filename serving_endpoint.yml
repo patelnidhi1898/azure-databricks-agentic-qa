@@ -1,0 +1,32 @@
+# principal must be granted CAN_QUERY on this endpoint after deployment.
+# See docs/DEPLOYMENT_GUIDE.md. The two custom guardrails (off-topic
+# [The remainder of this comment is clipped in the screenshot.]
+# declarative Terraform/bundle field yet -- configured manually in the Serving UI, also
+# documented there.
+
+resources:
+  model_serving_endpoints:
+    policypilot_groq_gateway:
+      name: policypilot-groq-gateway
+      config:
+        served_entities:
+          - name: groq-oss-120b
+            external_model:
+              provider: openai
+              name: openai/gpt-oss-120b
+              task: llm/v1/chat
+              openai_config:
+                openai_api_base: https://api.groq.com/openai/v1
+                openai_api_key: "{{secrets/policypilot-kv-scope/groq-api-key}}"
+        ai_gateway:
+          usage_tracking_config:
+            enabled: true
+          guardrails:
+            input:
+              safety: true
+              pii:
+                behavior: BLOCK
+            output:
+              safety: true
+              pii:
+                behavior: BLOCK
