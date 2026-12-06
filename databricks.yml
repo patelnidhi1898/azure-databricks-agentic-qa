@@ -10,7 +10,7 @@ bundle:
 include:
   - resources/apps.yml
   - resources/ai_gateway.yml
-  # No scheduled ingestion job: the UC table is seeded via notebooks/seed_chunks_table.py.
+  # # No scheduled ingestion job: the UC table is seeded via notebooks/seed_chunks_table.py.
 
 variables:
   catalog:
