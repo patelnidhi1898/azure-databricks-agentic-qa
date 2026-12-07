@@ -1,10 +1,10 @@
+
 """Thin client for SEC EDGAR's public JSON/HTML APIs. No auth required, but SEC's
 fair-access policy requires a descriptive User-Agent with a real contact on every request.
 """
 
 from __future__ import annotations
 
-import os
 import time
 
 import requests
@@ -15,36 +15,16 @@ SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 ARCHIVES_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_nodash}/{document}"
 
 
-def _resolve_user_agent(user_agent: str | None) -> str:
-    ua = (user_agent or os.environ.get("SEC_USER_AGENT", "")).strip()
-    if not ua or "@" not in ua or "example.com" in ua:
-        raise RuntimeError(
-            "SEC_USER_AGENT is missing or a placeholder. Set it to "
-            "'Your Name your-real-email@domain.com' (SEC requires a real contact)."
-        )
-    return ua
-
-
 class EdgarClient:
-    def __init__(self, user_agent: str | None = None):
+    def __init__(self, user_agent: str):
         self._session = requests.Session()
-        self._session.headers.update(
-            {
-                "User-Agent": _resolve_user_agent(user_agent),
-                "Accept-Encoding": "gzip, deflate",
-            }
-        )
+        self._session.headers.update({"User-Agent": user_agent})
 
-    def _get(self, url: str, retries: int = 3) -> requests.Response:
-        for attempt in range(retries):
-            resp = self._session.get(url, timeout=30)
-            if resp.status_code in (429, 503) and attempt < retries - 1:
-                time.sleep(2 ** attempt)  # back off, then retry
-                continue
-            resp.raise_for_status()
-            time.sleep(0.15)  # stay well under SEC's request-rate guidance
-            return resp
-        raise RuntimeError(f"Failed to fetch {url}")
+    def _get(self, url: str) -> requests.Response:
+        resp = self._session.get(url, timeout=30)
+        resp.raise_for_status()
+        time.sleep(0.15)  # stay well under SEC's request-rate guidance
+        return resp
 
     def get_cik_for_ticker(self, ticker: str) -> int:
         data = self._get(TICKERS_URL).json()
