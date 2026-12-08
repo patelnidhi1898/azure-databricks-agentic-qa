@@ -29,7 +29,7 @@ GROQ_MODEL = "openai/gpt-oss-120b"
 # Unity Catalog / Vector Search resource names — must match whatever's actually
 # provisioned in the workspace (see README "Next steps").
 UC_CATALOG = "topsecretcatalog"
-UC_SCHEMA = "filings"
+UC_SCHEMA = "filing"
 UC_CHUNKS_TABLE = f"{UC_CATALOG}.{UC_SCHEMA}.chunks"
 VECTOR_SEARCH_ENDPOINT = "policypilot-vs-endpoint"
 VECTOR_SEARCH_INDEX = f"{UC_CATALOG}.{UC_SCHEMA}.chunks_index"
