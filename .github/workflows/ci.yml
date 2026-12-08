@@ -74,3 +74,5 @@ jobs:
         run: uv run python -m policypilot.eval.agent_eval
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          MLFLOW_TRACKING_URI: databricks
+          MLFLOW_EXPERIMENT_NAME: /Shared/policypilot-eval
