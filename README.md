@@ -47,6 +47,8 @@ Switch backends via `PP_ENV` (`local` or `databricks`). The agent itself
 it only talks to the `VectorStore` and `LLMClient` protocols in `retrieval/base.py` and
 `agent/llm.py`.
 
+
+
 ### Deferred: not Mosaic AI yet
 
 Databricks' "Mosaic AI" branding covers Agent Framework (log an agent to Unity Catalog
