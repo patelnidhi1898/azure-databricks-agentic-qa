@@ -47,7 +47,10 @@ Switch backends via `PP_ENV` (`local` or `databricks`). The agent itself
 it only talks to the `VectorStore` and `LLMClient` protocols in `retrieval/base.py` and
 `agent/llm.py`.
 
+## 🎬 Project Demo
 
+<video src="./docs/Project_demo.mp4" controls width="100%">
+</video>
 
 ### Deferred: not Mosaic AI yet
 
